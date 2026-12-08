@@ -41,3 +41,5 @@ vim.schedule(function()
   require "mappings"
 end)
 
+-- Lsp
+vim.lsp.enable("qmlls")
