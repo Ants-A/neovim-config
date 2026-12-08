@@ -43,15 +43,3 @@ end)
 
 -- Lsp
 vim.lsp.enable("qmlls")
-vim.lsp.config("qmlls", {
-  handlers = {
-    ["textDocument/publishDiagnostics"] = function(err, result, ctx)
-      if result and result.diagnostics then
-        result.diagnostics = vim.tbl_filter(function(d)
-          return d.severity == vim.diagnostic.severity.ERROR
-        end, result.diagnostics)
-      end
-      vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx)
-    end,
-  },
-})
