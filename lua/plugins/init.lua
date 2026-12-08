@@ -1,5 +1,13 @@
 return {
   {
+    "nvim-telescope/telescope.nvim",
+    opts = {
+      pickers = {
+        find_files = { hidden = true, no_ignore = true },
+      },
+    },
+  },
+  {
     "stevearc/conform.nvim",
     -- event = 'BufWritePre', -- uncomment for format on save
     opts = require "configs.conform",
