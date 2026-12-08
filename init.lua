@@ -43,3 +43,4 @@ end)
 
 -- Lsp
 vim.lsp.enable("qmlls")
+vim.diagnostic.config({ virtual_text = false })
