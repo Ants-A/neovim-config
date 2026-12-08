@@ -42,5 +42,13 @@ vim.schedule(function()
 end)
 
 -- Lsp
+vim.lsp.config("qmlls", {
+  cmd = { "qmlls" },
+  filetypes = { "qml", "qmljs" },
+  root_markers = { ".git" },
+  on_attach = function(client, bufnr)
+    vim.lsp.semantic_tokens.enable(false, { bufnr = bufnr, client_id = client.id })
+  end,
+})
 vim.lsp.enable("qmlls")
 vim.diagnostic.config({ virtual_text = false })
