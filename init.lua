@@ -43,7 +43,7 @@ end)
 
 -- Lsp
 vim.lsp.config("qmlls", {
-  cmd = { "qmlls" },
+  cmd = { "qmlls", "-E" },
   filetypes = { "qml", "qmljs" },
   root_markers = { ".git" },
   on_attach = function(client, bufnr)
@@ -51,4 +51,3 @@ vim.lsp.config("qmlls", {
   end,
 })
 vim.lsp.enable("qmlls")
-vim.diagnostic.config({ virtual_text = false })
