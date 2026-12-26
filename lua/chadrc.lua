@@ -54,4 +54,28 @@ M.base46 = {
 --      }
 -- }
 
+M.ui = {
+  statusline = {
+    separator_style = { left = " ", right = " " },
+    modules = {
+      mode = function()
+        local utils = require "nvchad.stl.utils"
+        local mode = utils.modes[vim.api.nvim_get_mode().mode]
+        if not (utils.is_activewin() and mode) then
+          return ""
+        end
+        return "%#St_" .. mode[2] .. "Mode# " .. mode[1] .. " %* "
+      end,
+      cwd = function()
+        if vim.o.columns <= 85 then
+          return ""
+        end
+        local name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+        return "%#St_cwd_text# " .. name:gsub("%%", "%%%%") .. " "
+      end,
+      cursor = "%#St_pos_text# %l/%v ",
+    },
+  },
+}
+
 return M
